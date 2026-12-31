@@ -12,6 +12,8 @@ echo "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed  $JSON_JA
 bash tests/build.sh 0.4.0-beta.1
 ```
 
+The build uses only Android Build Tools 35.0.0, even when newer versions are installed. Run `sdkmanager 'platforms;android-35' 'build-tools;35.0.0'` if the required tools are missing.
+
 The script regenerates both card templates, compiles the Android plugin, checks the release files and runs the JVM tests with simulated HA data. Omit the version to use the development version `0.0.0`. The source manifest stays unchanged. After modifying `card.py`, include the updated files under `assets/cards`.
 
 ## Add a language
