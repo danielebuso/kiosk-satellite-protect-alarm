@@ -10,7 +10,7 @@
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.27",
   "entryClass": "protect.AlarmPlugin",
-  "description": "Alarm controls and security overview for UniFi Protect. Requires Protect Alarm 0.2.x in Home Assistant.",
+  "description": "Alarm controls and security overview for UniFi Protect. Requires Protect Alarm for Home Assistant.",
   "capabilities": [
     "dashboard.card",
     "ha",
