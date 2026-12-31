@@ -1,0 +1,25 @@
+name: Report a problem
+description: Help reproduce a problem on a Kiosk dashboard.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Italian are welcome. Use simulated examples. Never include a PIN, access token, address, real sensor layout or alarm routine. Keep vulnerabilities out of public issues.
+  - type: input
+    id: versions
+    attributes:
+      label: Plugin, Kiosk Satellite, Android and HA integration versions
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the steps and whether commands were disabled. Do not trigger an alarm to reproduce an issue.
+    validations:
+      required: true
+  - type: textarea
+    id: display
+    attributes:
+      label: Display details, if relevant
+      description: Card, layout, skin, screen size and orientation.

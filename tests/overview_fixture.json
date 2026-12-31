@@ -1,0 +1,353 @@
+{
+  "away": {
+    "filter": false,
+    "summary": "Away · Stima 6/6",
+    "zones": [
+      {
+        "name": "Ingresso",
+        "rows": [
+          {
+            "badge": "Away",
+            "motion": false,
+            "alert": false,
+            "name": "Porta ingresso",
+            "icon": "mdi:door-closed",
+            "id": "0",
+            "state": "Chiusa",
+            "event": "Ultima apertura · 21:30"
+          }
+        ]
+      },
+      {
+        "name": "Piano superiore",
+        "rows": [
+          {
+            "badge": "Away",
+            "motion": true,
+            "alert": false,
+            "name": "Disimpegno",
+            "icon": "mdi:motion-sensor",
+            "id": "1",
+            "state": "A riposo",
+            "event": "Ultimo movimento · 2 min fa"
+          }
+        ]
+      },
+      {
+        "name": "Piano terra",
+        "rows": [
+          {
+            "badge": "Away",
+            "motion": true,
+            "alert": false,
+            "name": "Laboratorio",
+            "icon": "mdi:motion-sensor",
+            "id": "2",
+            "state": "A riposo",
+            "event": "Ultimo movimento · 18 min fa"
+          },
+          {
+            "badge": "Away",
+            "motion": true,
+            "alert": false,
+            "name": "Garage",
+            "icon": "mdi:motion-sensor",
+            "id": "3",
+            "state": "A riposo",
+            "event": "Ultimo movimento · ieri 20:12"
+          },
+          {
+            "badge": "Away",
+            "motion": false,
+            "alert": false,
+            "name": "Porta laterale",
+            "icon": "mdi:door-closed",
+            "id": "4",
+            "state": "Chiusa",
+            "event": "Ultima apertura · 17 min fa"
+          },
+          {
+            "badge": "Away",
+            "motion": false,
+            "alert": false,
+            "name": "Basculante",
+            "icon": "mdi:garage",
+            "id": "5",
+            "state": "Chiusa",
+            "event": ""
+          }
+        ]
+      }
+    ],
+    "empty": false
+  },
+  "detail": {
+    "filter": true,
+    "summary": "Night · Stima 2/3 · 1 da verificare",
+    "zones": [
+      {
+        "name": "Piano terra",
+        "rows": [
+          {
+            "badge": "check",
+            "motion": false,
+            "alert": false,
+            "name": "Porta laterale",
+            "icon": "mdi:door-closed",
+            "id": "4",
+            "state": "Chiusa",
+            "detail": "Ultima apertura · oggi 22:04\nFonte dell’evento · Home Assistant\nUltimo cambio · 31/12 22:07\nNight + Away · All’inserimento · Aperta\nDa verificare\nBatteria 94% · Nessuna manomissione",
+            "event": "Ultima apertura · 17 min fa"
+          }
+        ]
+      }
+    ],
+    "empty": false
+  },
+  "off": {
+    "filter": false,
+    "summary": "",
+    "zones": [
+      {
+        "name": "Ingresso",
+        "rows": [
+          {
+            "badge": "",
+            "motion": false,
+            "alert": false,
+            "name": "Porta ingresso",
+            "icon": "mdi:door-closed",
+            "id": "0",
+            "state": "Chiusa",
+            "event": "Ultima apertura · 21:30"
+          }
+        ]
+      },
+      {
+        "name": "Piano superiore",
+        "rows": [
+          {
+            "badge": "",
+            "motion": true,
+            "alert": false,
+            "name": "Disimpegno",
+            "icon": "mdi:motion-sensor",
+            "id": "1",
+            "state": "A riposo",
+            "event": "Ultimo movimento · 2 min fa"
+          }
+        ]
+      },
+      {
+        "name": "Piano terra",
+        "rows": [
+          {
+            "badge": "",
+            "motion": true,
+            "alert": false,
+            "name": "Laboratorio",
+            "icon": "mdi:motion-sensor",
+            "id": "2",
+            "state": "A riposo",
+            "event": "Ultimo movimento · 18 min fa"
+          },
+          {
+            "badge": "",
+            "motion": true,
+            "alert": false,
+            "name": "Garage",
+            "icon": "mdi:motion-sensor",
+            "id": "3",
+            "state": "A riposo",
+            "event": "Ultimo movimento · ieri 20:12"
+          },
+          {
+            "badge": "",
+            "motion": false,
+            "alert": false,
+            "name": "Porta laterale",
+            "icon": "mdi:door-closed",
+            "id": "4",
+            "state": "Chiusa",
+            "event": "Ultima apertura · 17 min fa"
+          },
+          {
+            "badge": "",
+            "motion": false,
+            "alert": false,
+            "name": "Basculante",
+            "icon": "mdi:garage",
+            "id": "5",
+            "state": "Chiusa",
+            "event": ""
+          }
+        ]
+      }
+    ],
+    "empty": false
+  },
+  "open": {
+    "filter": false,
+    "summary": "Night · Stima 2/3 · 1 da verificare",
+    "zones": [
+      {
+        "name": "Ingresso",
+        "rows": [
+          {
+            "badge": "Night",
+            "motion": false,
+            "alert": false,
+            "name": "Porta ingresso",
+            "icon": "mdi:door-closed",
+            "id": "0",
+            "state": "Chiusa",
+            "event": "Ultima apertura · 21:30"
+          }
+        ]
+      },
+      {
+        "name": "Piano superiore",
+        "rows": [
+          {
+            "badge": "",
+            "motion": true,
+            "alert": false,
+            "name": "Disimpegno",
+            "icon": "mdi:motion-sensor",
+            "id": "1",
+            "state": "A riposo",
+            "event": "Ultimo movimento · 2 min fa"
+          }
+        ]
+      },
+      {
+        "name": "Piano terra",
+        "rows": [
+          {
+            "badge": "",
+            "motion": true,
+            "alert": false,
+            "name": "Laboratorio",
+            "icon": "mdi:motion-sensor",
+            "id": "2",
+            "state": "A riposo",
+            "event": "Ultimo movimento · 18 min fa"
+          },
+          {
+            "badge": "",
+            "motion": true,
+            "alert": false,
+            "name": "Garage",
+            "icon": "mdi:motion-sensor",
+            "id": "3",
+            "state": "A riposo",
+            "event": "Ultimo movimento · ieri 20:12"
+          },
+          {
+            "badge": "check",
+            "motion": false,
+            "alert": true,
+            "name": "Porta laterale",
+            "icon": "mdi:door-open",
+            "id": "4",
+            "state": "Aperta",
+            "event": "Ultima apertura · 17 min fa"
+          },
+          {
+            "badge": "Night",
+            "motion": false,
+            "alert": false,
+            "name": "Basculante",
+            "icon": "mdi:garage",
+            "id": "5",
+            "state": "Chiusa",
+            "event": ""
+          }
+        ]
+      }
+    ],
+    "empty": false
+  },
+  "night": {
+    "filter": false,
+    "summary": "Night · Stima 3/3",
+    "zones": [
+      {
+        "name": "Ingresso",
+        "rows": [
+          {
+            "badge": "Night",
+            "motion": false,
+            "alert": false,
+            "name": "Porta ingresso",
+            "icon": "mdi:door-closed",
+            "id": "0",
+            "state": "Chiusa",
+            "event": "Ultima apertura · 21:30"
+          }
+        ]
+      },
+      {
+        "name": "Piano superiore",
+        "rows": [
+          {
+            "badge": "",
+            "motion": true,
+            "alert": false,
+            "name": "Disimpegno",
+            "icon": "mdi:motion-sensor",
+            "id": "1",
+            "state": "A riposo",
+            "event": "Ultimo movimento · 2 min fa"
+          }
+        ]
+      },
+      {
+        "name": "Piano terra",
+        "rows": [
+          {
+            "badge": "",
+            "motion": true,
+            "alert": false,
+            "name": "Laboratorio",
+            "icon": "mdi:motion-sensor",
+            "id": "2",
+            "state": "A riposo",
+            "event": "Ultimo movimento · 18 min fa"
+          },
+          {
+            "badge": "",
+            "motion": true,
+            "alert": false,
+            "name": "Garage",
+            "icon": "mdi:motion-sensor",
+            "id": "3",
+            "state": "A riposo",
+            "event": "Ultimo movimento · ieri 20:12"
+          },
+          {
+            "badge": "Night",
+            "motion": false,
+            "alert": false,
+            "name": "Porta laterale",
+            "icon": "mdi:door-closed",
+            "id": "4",
+            "state": "Chiusa",
+            "event": "Ultima apertura · 17 min fa"
+          },
+          {
+            "badge": "Night",
+            "motion": false,
+            "alert": false,
+            "name": "Basculante",
+            "icon": "mdi:garage",
+            "id": "5",
+            "state": "Chiusa",
+            "event": ""
+          }
+        ]
+      }
+    ],
+    "empty": false
+  }
+}

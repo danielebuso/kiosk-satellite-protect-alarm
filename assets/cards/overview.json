@@ -1,0 +1,326 @@
+{
+  "type": "box",
+  "let": {
+    "p": "=data.panel",
+    "words": {
+      "en": {
+        "disarmed": "Disarmed",
+        "armed_away": "Away armed",
+        "armed_night": "Night armed",
+        "arming": "Arming",
+        "pending": "Entry delay",
+        "disarming": "Disarming",
+        "inconsistent": "Check Protect",
+        "conflict": "Two active profiles",
+        "setup": "Setup required",
+        "incompatible": "Update Protect Alarm",
+        "too_large": "HA data too large",
+        "offline": "HA offline",
+        "loading": "Connecting…",
+        "homeAlarm": "Home alarm",
+        "triggered": "alarm triggered",
+        "nightTriggered": "Night alarm triggered",
+        "awayTriggered": "Away alarm triggered",
+        "readOnly": "Read only",
+        "preview": "Preview",
+        "disarm": "Disarm",
+        "sensors": "Sensors",
+        "all": "All",
+        "highlights": "Highlights",
+        "wait": "Waiting for HA…",
+        "noAlerts": "No alerts among visible sensors"
+      },
+      "it": {
+        "disarmed": "Disinserito",
+        "armed_away": "Away inserito",
+        "armed_night": "Night inserito",
+        "arming": "Inserimento",
+        "pending": "Ingresso",
+        "disarming": "Disinserimento",
+        "inconsistent": "Verifica Protect",
+        "conflict": "Due profili attivi",
+        "setup": "Da configurare",
+        "incompatible": "Aggiorna Protect Alarm",
+        "too_large": "Dati HA troppo grandi",
+        "offline": "HA non disponibile",
+        "loading": "Connessione…",
+        "homeAlarm": "Allarme casa",
+        "triggered": "Allarme scattato",
+        "nightTriggered": "Allarme Night scattato",
+        "awayTriggered": "Allarme Away scattato",
+        "readOnly": "Sola lettura",
+        "preview": "Prova",
+        "disarm": "Disinserisci",
+        "sensors": "Sensori",
+        "all": "Tutti",
+        "highlights": "In evidenza",
+        "wait": "Attendo HA…",
+        "noAlerts": "Nessuna anomalia tra i sensori visibili"
+      }
+    },
+    "names": "=words[p.language || 'en'] || words.en",
+    "night": "=mix(color('purple'), skin.text, skin.dark ? 0.53 : 0.32)",
+    "away": "=mix(color('red'), skin.text, skin.dark ? 0.43 : 0.33)",
+    "amber": "=mix(color('orange'), skin.text, skin.dark ? 0.39 : 0.43)",
+    "o": "=p.overview",
+    "dim": "=mix(skin.muted,skin.text,0.38)",
+    "blue": "=mix(skin.primary,skin.text,0.27)"
+  },
+  "tap": {
+    "action": "none"
+  },
+  "hold": {
+    "action": "none"
+  },
+  "padding": "=size.pad ?? size.inset",
+  "child": {
+    "type": "column",
+    "gap": 8,
+    "align": "stretch",
+    "children": [
+      {
+        "type": "row",
+        "fill": true,
+        "gap": 5,
+        "children": [
+          {
+            "type": "text",
+            "text": "=config.label || names.sensors",
+            "size": 19,
+            "color": "=skin.text",
+            "weight": "semibold",
+            "flex": 1,
+            "max_lines": 2
+          },
+          {
+            "type": "row",
+            "visible": "=o.zones != null",
+            "gap": 4,
+            "children": [
+              {
+                "type": "box",
+                "align": "center",
+                "height": 44,
+                "radius": 13,
+                "padding": [
+                  0,
+                  10
+                ],
+                "fill": "=!o.filter ? alpha(skin.primary,0.16) : alpha(skin.text,0.04)",
+                "tap": {
+                  "action": "navigate",
+                  "navigation_path": "ks://plugin/protect-alarm/overview/all"
+                },
+                "child": {
+                  "type": "text",
+                  "text": "=names.all",
+                  "size": 12,
+                  "color": "=!o.filter ? skin.text : dim",
+                  "weight": "semibold"
+                }
+              },
+              {
+                "type": "box",
+                "align": "center",
+                "height": 44,
+                "radius": 13,
+                "padding": [
+                  0,
+                  10
+                ],
+                "fill": "=o.filter ? alpha(skin.primary,0.16) : alpha(skin.text,0.04)",
+                "tap": {
+                  "action": "navigate",
+                  "navigation_path": "ks://plugin/protect-alarm/overview/issues"
+                },
+                "child": {
+                  "type": "text",
+                  "text": "=names.highlights",
+                  "size": 12,
+                  "color": "=o.filter ? skin.text : dim",
+                  "weight": "semibold"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "=o.summary ?? names.wait",
+        "size": 13,
+        "color": "=dim",
+        "weight": "medium",
+        "visible": "=o == null || len(o.summary) > 0",
+        "max_lines": 3
+      },
+      {
+        "type": "text",
+        "text": "=names.noAlerts",
+        "size": 14,
+        "color": "=dim",
+        "weight": "medium",
+        "visible": "=o.empty"
+      },
+      {
+        "type": "repeat",
+        "items": "=o.zones",
+        "as": "zone",
+        "gap": 10,
+        "template": {
+          "type": "box",
+          "fill": "=alpha(skin.text,0.035)",
+          "radius": "=size.radius / 1.4",
+          "border": "=alpha(skin.text,0.10)",
+          "child": {
+            "type": "column",
+            "align": "stretch",
+            "children": [
+              {
+                "type": "box",
+                "padding": [
+                  8,
+                  12
+                ],
+                "child": {
+                  "type": "text",
+                  "text": "=zone.name",
+                  "size": 15,
+                  "color": "=skin.text",
+                  "weight": "semibold"
+                }
+              },
+              {
+                "type": "box",
+                "height": 1,
+                "fill": "=alpha(skin.text,0.09)"
+              },
+              {
+                "type": "repeat",
+                "items": "=zone.rows",
+                "as": "sensor",
+                "template": {
+                  "type": "box",
+                  "padding": [
+                    6,
+                    10
+                  ],
+                  "let": {
+                    "tone": "=sensor.alert ? (sensor.motion || sensor.badge == 'check' ? amber : away) : (sensor.motion ? blue : dim)",
+                    "badgeColor": "=sensor.badge == 'check' ? amber : sensor.badge == 'Night' ? night : away",
+                    "badgeIcon": "=sensor.badge == 'check' ? 'mdi:alert-outline' : sensor.badge == 'Night' ? 'mdi:moon-waning-crescent' : 'mdi:home-export-outline'"
+                  },
+                  "tap": {
+                    "action": "navigate",
+                    "navigation_path": "='ks://plugin/protect-alarm/overview/' + sensor.id"
+                  },
+                  "child": {
+                    "type": "column",
+                    "align": "stretch",
+                    "gap": 4,
+                    "children": [
+                      {
+                        "type": "row",
+                        "fill": true,
+                        "gap": 8,
+                        "children": [
+                          {
+                            "type": "stack",
+                            "width": 42,
+                            "height": 41,
+                            "children": [
+                              {
+                                "type": "box",
+                                "width": 36,
+                                "height": 36,
+                                "radius": 18,
+                                "align": "center",
+                                "position": {
+                                  "left": 0,
+                                  "top": 1
+                                },
+                                "fill": "=alpha(tone,0.12)",
+                                "child": {
+                                  "type": "icon",
+                                  "icon": "=sensor.icon",
+                                  "size": 20,
+                                  "color": "=tone"
+                                }
+                              },
+                              {
+                                "type": "box",
+                                "width": 21,
+                                "height": 21,
+                                "radius": 11,
+                                "position": {
+                                  "bottom": 0,
+                                  "right": 0
+                                },
+                                "visible": "=len(sensor.badge) > 0",
+                                "align": "center",
+                                "fill": "=badgeColor",
+                                "border": "=skin.card",
+                                "border_width": 1.5,
+                                "child": {
+                                  "type": "icon",
+                                  "icon": "=badgeIcon",
+                                  "size": 13,
+                                  "color": "=skin.dark ? color('#151518') : color('#ffffff')"
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "type": "column",
+                            "align": "start",
+                            "gap": 2,
+                            "flex": 1,
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "=sensor.name",
+                                "size": 15,
+                                "color": "=skin.text",
+                                "weight": "medium",
+                                "max_lines": 2
+                              },
+                              {
+                                "type": "text",
+                                "text": "=sensor.event",
+                                "size": 12,
+                                "color": "=dim",
+                                "weight": "medium",
+                                "max_lines": 2,
+                                "visible": "=len(sensor.event) > 0"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "=sensor.state",
+                            "size": 13,
+                            "color": "=tone",
+                            "weight": "semibold"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "=sensor.detail",
+                        "size": 13,
+                        "color": "=skin.text",
+                        "weight": "medium",
+                        "max_lines": 12,
+                        "visible": "=sensor.detail != null"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

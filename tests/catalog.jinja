@@ -1,0 +1,1 @@
+{% set ns=namespace(p=[]) %}{% for e in integration_entities('protect_alarm')|sort if e.startswith('alarm_control_panel.') %}{% set d=state_attr(e,'protect_alarm') %}{% if d is mapping and d.get('version')==3 %}{% set ns.p=ns.p+[[e,(state_attr(e,'friendly_name') or e)[:80]]] %}{% endif %}{% endfor %}{{ ns.p }}

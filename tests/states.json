@@ -1,0 +1,816 @@
+{
+  "off": [
+    "disarmed",
+    {
+      "version": 3,
+      "time_zone": "UTC",
+      "name": "Lab alarm",
+      "checks": {
+        "Night": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        },
+        "Away": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        }
+      },
+      "generation": "741c9f4b18504b22903ef5b111af27d8",
+      "status": "disarmed",
+      "active": "",
+      "consistent": 1,
+      "enabled": 1,
+      "estimate_known": 0,
+      "rows": [
+        {
+          "id": "binary_sensor.entry",
+          "name": "Finestra",
+          "zone": "Piano terra",
+          "profile": "Night + Away",
+          "visible": 1,
+          "kind": "contact",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "off",
+          "invalid": 0,
+          "battery": "94",
+          "initial": "",
+          "badge": ""
+        },
+        {
+          "id": "binary_sensor.pir",
+          "name": "pir",
+          "zone": "",
+          "profile": "Away",
+          "visible": 1,
+          "kind": "motion",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "none",
+          "invalid": 0,
+          "battery": "",
+          "initial": "",
+          "badge": ""
+        }
+      ],
+      "events": []
+    }
+  ],
+  "tamper": [
+    "disarmed",
+    {
+      "version": 3,
+      "time_zone": "UTC",
+      "name": "Lab alarm",
+      "checks": {
+        "Night": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [
+            0
+          ],
+          "tamper_unknown": []
+        },
+        "Away": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [
+            0
+          ],
+          "tamper_unknown": []
+        }
+      },
+      "generation": "741c9f4b18504b22903ef5b111af27d8",
+      "status": "disarmed",
+      "active": "",
+      "consistent": 1,
+      "enabled": 1,
+      "estimate_known": 0,
+      "rows": [
+        {
+          "id": "binary_sensor.entry",
+          "name": "Finestra",
+          "zone": "Piano terra",
+          "profile": "Night + Away",
+          "visible": 1,
+          "kind": "contact",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "on",
+          "invalid": 0,
+          "battery": "94",
+          "initial": "",
+          "badge": ""
+        },
+        {
+          "id": "binary_sensor.pir",
+          "name": "pir",
+          "zone": "",
+          "profile": "Away",
+          "visible": 1,
+          "kind": "motion",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "none",
+          "invalid": 0,
+          "battery": "",
+          "initial": "",
+          "badge": ""
+        }
+      ],
+      "events": []
+    }
+  ],
+  "noTamperData": [
+    "disarmed",
+    {
+      "version": 3,
+      "time_zone": "UTC",
+      "name": "Lab alarm",
+      "checks": {
+        "Night": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": [
+            0
+          ]
+        },
+        "Away": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": [
+            0
+          ]
+        }
+      },
+      "generation": "741c9f4b18504b22903ef5b111af27d8",
+      "status": "disarmed",
+      "active": "",
+      "consistent": 1,
+      "enabled": 1,
+      "estimate_known": 0,
+      "rows": [
+        {
+          "id": "binary_sensor.entry",
+          "name": "Finestra",
+          "zone": "Piano terra",
+          "profile": "Night + Away",
+          "visible": 1,
+          "kind": "contact",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "unknown",
+          "invalid": 0,
+          "battery": "94",
+          "initial": "",
+          "badge": ""
+        },
+        {
+          "id": "binary_sensor.pir",
+          "name": "pir",
+          "zone": "",
+          "profile": "Away",
+          "visible": 1,
+          "kind": "motion",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "none",
+          "invalid": 0,
+          "battery": "",
+          "initial": "",
+          "badge": ""
+        }
+      ],
+      "events": []
+    }
+  ],
+  "open": [
+    "disarmed",
+    {
+      "version": 3,
+      "time_zone": "UTC",
+      "name": "Lab alarm",
+      "checks": {
+        "Night": {
+          "total": 1,
+          "open": [
+            0
+          ],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        },
+        "Away": {
+          "total": 1,
+          "open": [
+            0
+          ],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        }
+      },
+      "generation": "741c9f4b18504b22903ef5b111af27d8",
+      "status": "disarmed",
+      "active": "",
+      "consistent": 1,
+      "enabled": 1,
+      "estimate_known": 0,
+      "rows": [
+        {
+          "id": "binary_sensor.entry",
+          "name": "Finestra",
+          "zone": "Piano terra",
+          "profile": "Night + Away",
+          "visible": 1,
+          "kind": "contact",
+          "state": "on",
+          "changed": "31/12 16:21",
+          "tamper": "off",
+          "invalid": 0,
+          "battery": "94",
+          "event_at": 1798734090,
+          "event_source": "ha",
+          "initial": "",
+          "badge": ""
+        },
+        {
+          "id": "binary_sensor.pir",
+          "name": "pir",
+          "zone": "",
+          "profile": "Away",
+          "visible": 1,
+          "kind": "motion",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "none",
+          "invalid": 0,
+          "battery": "",
+          "initial": "",
+          "badge": ""
+        }
+      ],
+      "events": []
+    }
+  ],
+  "closedLater": [
+    "armed_night",
+    {
+      "version": 3,
+      "time_zone": "UTC",
+      "name": "Lab alarm",
+      "checks": {
+        "Night": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        },
+        "Away": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        }
+      },
+      "generation": "daa666b853e54e7d95b44b5cb33f99aa",
+      "status": "armed_night",
+      "active": "Night",
+      "consistent": 1,
+      "enabled": 1,
+      "estimate_known": 1,
+      "rows": [
+        {
+          "id": "binary_sensor.entry",
+          "name": "Finestra",
+          "zone": "Piano terra",
+          "profile": "Night + Away",
+          "visible": 1,
+          "kind": "contact",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "off",
+          "invalid": 0,
+          "battery": "94",
+          "event_at": 1798734090,
+          "event_source": "ha",
+          "initial": "on",
+          "badge": "check"
+        },
+        {
+          "id": "binary_sensor.pir",
+          "name": "pir",
+          "zone": "",
+          "profile": "Away",
+          "visible": 1,
+          "kind": "motion",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "none",
+          "invalid": 0,
+          "battery": "",
+          "initial": "",
+          "badge": ""
+        }
+      ],
+      "events": [
+        [
+          "16:21",
+          "armed_night",
+          "Night"
+        ],
+        [
+          "16:21",
+          "arming",
+          "Night"
+        ]
+      ]
+    }
+  ],
+  "unknown": [
+    "disarmed",
+    {
+      "version": 3,
+      "time_zone": "UTC",
+      "name": "Lab alarm",
+      "checks": {
+        "Night": {
+          "total": 1,
+          "open": [],
+          "unknown": [
+            0
+          ],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        },
+        "Away": {
+          "total": 1,
+          "open": [],
+          "unknown": [
+            0
+          ],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        }
+      },
+      "generation": "b8134b9d29a44ce9abae1a5837a69e23",
+      "status": "disarmed",
+      "active": "",
+      "consistent": 1,
+      "enabled": 1,
+      "estimate_known": 0,
+      "rows": [
+        {
+          "id": "binary_sensor.entry",
+          "name": "Finestra",
+          "zone": "Piano terra",
+          "profile": "Night + Away",
+          "visible": 1,
+          "kind": "contact",
+          "state": "unknown",
+          "changed": "31/12 16:21",
+          "tamper": "off",
+          "invalid": 0,
+          "battery": "94",
+          "event_at": 1798734090,
+          "event_source": "ha",
+          "initial": "",
+          "badge": ""
+        },
+        {
+          "id": "binary_sensor.pir",
+          "name": "pir",
+          "zone": "",
+          "profile": "Away",
+          "visible": 1,
+          "kind": "motion",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "none",
+          "invalid": 0,
+          "battery": "",
+          "initial": "",
+          "badge": ""
+        }
+      ],
+      "events": [
+        [
+          "16:21",
+          "disarmed",
+          ""
+        ],
+        [
+          "16:21",
+          "armed_night",
+          "Night"
+        ],
+        [
+          "16:21",
+          "arming",
+          "Night"
+        ]
+      ]
+    }
+  ],
+  "away": [
+    "armed_away",
+    {
+      "version": 3,
+      "time_zone": "UTC",
+      "name": "Lab alarm",
+      "checks": {
+        "Night": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        },
+        "Away": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        }
+      },
+      "generation": "c39e06488b4145ab857b11a1e37905f8",
+      "status": "armed_away",
+      "active": "Away",
+      "consistent": 1,
+      "enabled": 1,
+      "estimate_known": 1,
+      "rows": [
+        {
+          "id": "binary_sensor.entry",
+          "name": "Finestra",
+          "zone": "Piano terra",
+          "profile": "Night + Away",
+          "visible": 1,
+          "kind": "contact",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "off",
+          "invalid": 0,
+          "battery": "94",
+          "event_at": 1798734090,
+          "event_source": "ha",
+          "initial": "off",
+          "badge": "Away"
+        },
+        {
+          "id": "binary_sensor.pir",
+          "name": "pir",
+          "zone": "",
+          "profile": "Away",
+          "visible": 1,
+          "kind": "motion",
+          "state": "on",
+          "changed": "31/12 16:21",
+          "tamper": "none",
+          "invalid": 0,
+          "battery": "",
+          "event_at": 1798734090,
+          "event_source": "ha",
+          "initial": "on",
+          "badge": "check"
+        }
+      ],
+      "events": [
+        [
+          "16:21",
+          "armed_away",
+          "Away"
+        ],
+        [
+          "16:21",
+          "disarmed",
+          ""
+        ],
+        [
+          "16:21",
+          "armed_night",
+          "Night"
+        ],
+        [
+          "16:21",
+          "arming",
+          "Night"
+        ]
+      ]
+    }
+  ],
+  "night": [
+    "armed_night",
+    {
+      "version": 3,
+      "time_zone": "UTC",
+      "name": "Lab alarm",
+      "checks": {
+        "Night": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        },
+        "Away": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        }
+      },
+      "generation": "b0c82c7f1d674844ab81ad6679a5279b",
+      "status": "armed_night",
+      "active": "Night",
+      "consistent": 1,
+      "enabled": 1,
+      "estimate_known": 1,
+      "rows": [
+        {
+          "id": "binary_sensor.entry",
+          "name": "Finestra",
+          "zone": "Piano terra",
+          "profile": "Night + Away",
+          "visible": 1,
+          "kind": "contact",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "off",
+          "invalid": 0,
+          "battery": "94",
+          "event_at": 1798734090,
+          "event_source": "ha",
+          "initial": "off",
+          "badge": "Night"
+        },
+        {
+          "id": "binary_sensor.pir",
+          "name": "pir",
+          "zone": "",
+          "profile": "Away",
+          "visible": 1,
+          "kind": "motion",
+          "state": "on",
+          "changed": "31/12 16:21",
+          "tamper": "none",
+          "invalid": 0,
+          "battery": "",
+          "event_at": 1798734090,
+          "event_source": "ha",
+          "initial": "",
+          "badge": ""
+        }
+      ],
+      "events": [
+        [
+          "16:21",
+          "armed_night",
+          "Night"
+        ],
+        [
+          "16:21",
+          "disarmed",
+          ""
+        ],
+        [
+          "16:21",
+          "armed_away",
+          "Away"
+        ],
+        [
+          "16:21",
+          "disarmed",
+          ""
+        ],
+        [
+          "16:21",
+          "armed_night",
+          "Night"
+        ]
+      ]
+    }
+  ],
+  "triggered": [
+    "triggered",
+    {
+      "version": 3,
+      "time_zone": "UTC",
+      "name": "Lab alarm",
+      "checks": {
+        "Night": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        },
+        "Away": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        }
+      },
+      "generation": "97a038467684467991ab230a135bf7f5",
+      "status": "triggered",
+      "active": "Night",
+      "consistent": 1,
+      "enabled": 1,
+      "estimate_known": 1,
+      "rows": [
+        {
+          "id": "binary_sensor.entry",
+          "name": "Finestra",
+          "zone": "Piano terra",
+          "profile": "Night + Away",
+          "visible": 1,
+          "kind": "contact",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "off",
+          "invalid": 0,
+          "battery": "94",
+          "event_at": 1798734090,
+          "event_source": "ha",
+          "initial": "off",
+          "badge": "Night"
+        },
+        {
+          "id": "binary_sensor.pir",
+          "name": "pir",
+          "zone": "",
+          "profile": "Away",
+          "visible": 1,
+          "kind": "motion",
+          "state": "on",
+          "changed": "31/12 16:21",
+          "tamper": "none",
+          "invalid": 0,
+          "battery": "",
+          "event_at": 1798734090,
+          "event_source": "ha",
+          "initial": "",
+          "badge": ""
+        }
+      ],
+      "events": [
+        [
+          "16:21",
+          "triggered",
+          "Night"
+        ],
+        [
+          "16:21",
+          "armed_night",
+          "Night"
+        ],
+        [
+          "16:21",
+          "disarmed",
+          ""
+        ],
+        [
+          "16:21",
+          "armed_night",
+          "Night"
+        ],
+        [
+          "16:21",
+          "disarmed",
+          ""
+        ]
+      ]
+    }
+  ],
+  "conflict": [
+    "triggered",
+    {
+      "version": 3,
+      "time_zone": "UTC",
+      "name": "Lab alarm",
+      "checks": {
+        "Night": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        },
+        "Away": {
+          "total": 1,
+          "open": [],
+          "unknown": [],
+          "invalid": [],
+          "tamper": [],
+          "tamper_unknown": []
+        }
+      },
+      "generation": "3234177c4b95472d966c43c3fd0cca67",
+      "status": "triggered",
+      "active": "",
+      "consistent": 0,
+      "enabled": 1,
+      "estimate_known": 0,
+      "rows": [
+        {
+          "id": "binary_sensor.entry",
+          "name": "Finestra",
+          "zone": "Piano terra",
+          "profile": "Night + Away",
+          "visible": 1,
+          "kind": "contact",
+          "state": "off",
+          "changed": "31/12 16:21",
+          "tamper": "off",
+          "invalid": 0,
+          "battery": "94",
+          "event_at": 1798734090,
+          "event_source": "ha",
+          "initial": "",
+          "badge": ""
+        },
+        {
+          "id": "binary_sensor.pir",
+          "name": "pir",
+          "zone": "",
+          "profile": "Away",
+          "visible": 1,
+          "kind": "motion",
+          "state": "on",
+          "changed": "31/12 16:21",
+          "tamper": "none",
+          "invalid": 0,
+          "battery": "",
+          "event_at": 1798734090,
+          "event_source": "ha",
+          "initial": "",
+          "badge": ""
+        }
+      ],
+      "events": [
+        [
+          "16:21",
+          "triggered",
+          ""
+        ],
+        [
+          "16:21",
+          "triggered",
+          "Night"
+        ],
+        [
+          "16:21",
+          "armed_night",
+          "Night"
+        ],
+        [
+          "16:21",
+          "disarmed",
+          ""
+        ],
+        [
+          "16:21",
+          "armed_night",
+          "Night"
+        ]
+      ]
+    }
+  ]
+}

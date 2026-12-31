@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "protect-alarm",
+  "name": "Protect Alarm",
+  "author": "danielebuso",
+  "icon": "icon.png",
+  "license": "MIT",
+  "version": "0.0.0",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.27",
+  "entryClass": "protect.AlarmPlugin",
+  "description": "Alarm controls and security overview for UniFi Protect. Requires Protect Alarm 0.2.x in Home Assistant.",
+  "capabilities": [
+    "dashboard.card",
+    "ha",
+    "overlay"
+  ],
+  "commands": [
+    {
+      "id": "request",
+      "title": "Review an alarm action from the card"
+    },
+    {
+      "id": "overview",
+      "title": "Filter sensors or inspect the activation estimate"
+    }
+  ],
+  "settings": [
+    {
+      "key": "language",
+      "type": "select",
+      "title": "Language / Lingua",
+      "options": [
+        "English",
+        "Italiano"
+      ],
+      "default": "English"
+    },
+    {
+      "key": "linkedPanel",
+      "type": "string",
+      "choices": "plugin",
+      "title": "Protect Alarm · Home Assistant",
+      "emptyText": "Configure Protect Alarm in HA and refresh. Configura Protect Alarm in HA e aggiorna.",
+      "default": "",
+      "description": "Only compatible panels appear. Sono elencati solo i pannelli compatibili."
+    },
+    {
+      "key": "commands",
+      "type": "boolean",
+      "title": "Enable real commands / Abilita comandi reali",
+      "default": false,
+      "description": "Also requires control enabled in HA. Richiede anche l’abilitazione in HA."
+    }
+  ],
+  "dashboard": {
+    "cards": [
+      {
+        "key": "control",
+        "name": "Protect Alarm",
+        "group": "controls",
+        "icon": "mdi:shield-home-outline",
+        "description": "Requires Protect Alarm in Home Assistant. Select the shared alarm in plugin settings.",
+        "template": "cards/control.json",
+        "size": {
+          "columns": 12,
+          "rows": "auto"
+        },
+        "settings": [
+          {
+            "key": "label",
+            "type": "text",
+            "name": "Name / Nome"
+          },
+          {
+            "key": "layout",
+            "type": "select",
+            "name": "Layout",
+            "default": "vertical",
+            "options": [
+              {
+                "value": "vertical",
+                "label": "Vertical / Verticale"
+              },
+              {
+                "value": "horizontal",
+                "label": "Horizontal / Orizzontale"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "overview",
+        "name": "Security Overview",
+        "group": "controls",
+        "icon": "mdi:shield-home-outline",
+        "description": "Requires Protect Alarm in Home Assistant. Select the shared alarm in plugin settings.",
+        "template": "cards/overview.json",
+        "size": {
+          "columns": 12,
+          "rows": "auto"
+        },
+        "settings": [
+          {
+            "key": "label",
+            "type": "text",
+            "name": "Name / Nome"
+          }
+        ]
+      }
+    ]
+  }
+}

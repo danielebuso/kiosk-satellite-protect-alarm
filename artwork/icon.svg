@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Protect Alarm</title>
+  <rect x="4" y="4" width="248" height="248" rx="60" fill="#11234B"/>
+  <path d="M128 25L211 59V116Q211 183 128 231Q45 183 45 116V59Z" fill="#6DE3D2"/>
+  <path d="M128 45L193 72V116Q193 172 128 210Q63 172 63 116V72Z" fill="#11234B"/>
+  <path fill="#FFFFFF" d="M78 119L128 75L178 119L168 131L161 125V165H95V125L88 131Z"/>
+  <circle cx="128" cy="127" r="11" fill="#11234B"/>
+  <path fill="#11234B" d="M123 130H133L136 150H120Z"/>
+</svg>

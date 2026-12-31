@@ -1,0 +1,439 @@
+{
+  "type": "box",
+  "let": {
+    "p": "=data.panel",
+    "words": {
+      "en": {
+        "disarmed": "Disarmed",
+        "armed_away": "Away armed",
+        "armed_night": "Night armed",
+        "arming": "Arming",
+        "pending": "Entry delay",
+        "disarming": "Disarming",
+        "inconsistent": "Check Protect",
+        "conflict": "Two active profiles",
+        "setup": "Setup required",
+        "incompatible": "Update Protect Alarm",
+        "too_large": "HA data too large",
+        "offline": "HA offline",
+        "loading": "Connecting…",
+        "homeAlarm": "Home alarm",
+        "triggered": "alarm triggered",
+        "nightTriggered": "Night alarm triggered",
+        "awayTriggered": "Away alarm triggered",
+        "readOnly": "Read only",
+        "preview": "Preview",
+        "disarm": "Disarm",
+        "sensors": "Sensors",
+        "all": "All",
+        "highlights": "Highlights",
+        "wait": "Waiting for HA…",
+        "noAlerts": "No alerts among visible sensors"
+      },
+      "it": {
+        "disarmed": "Disinserito",
+        "armed_away": "Away inserito",
+        "armed_night": "Night inserito",
+        "arming": "Inserimento",
+        "pending": "Ingresso",
+        "disarming": "Disinserimento",
+        "inconsistent": "Verifica Protect",
+        "conflict": "Due profili attivi",
+        "setup": "Da configurare",
+        "incompatible": "Aggiorna Protect Alarm",
+        "too_large": "Dati HA troppo grandi",
+        "offline": "HA non disponibile",
+        "loading": "Connessione…",
+        "homeAlarm": "Allarme casa",
+        "triggered": "Allarme scattato",
+        "nightTriggered": "Allarme Night scattato",
+        "awayTriggered": "Allarme Away scattato",
+        "readOnly": "Sola lettura",
+        "preview": "Prova",
+        "disarm": "Disinserisci",
+        "sensors": "Sensori",
+        "all": "Tutti",
+        "highlights": "In evidenza",
+        "wait": "Attendo HA…",
+        "noAlerts": "Nessuna anomalia tra i sensori visibili"
+      }
+    },
+    "names": "=words[p.language || 'en'] || words.en",
+    "s": "=p.status || 'loading'",
+    "wide": "=config.layout == 'horizontal'",
+    "heading": "=config.label || p.name || names.homeAlarm",
+    "alarm": "=p.active == 'Night' ? names.nightTriggered : p.active == 'Away' ? names.awayTriggered : names.triggered",
+    "title": "=p.readOnly ? names.readOnly + ' · ' + heading : p.live ? heading : names.preview + ' · ' + heading",
+    "transition": "=contains(['pending','arming','disarming'],s)",
+    "status": "=s == 'triggered' ? alarm : transition ? names[s] + (p.active ? ' ' + p.active : '') : p.note || names[s]",
+    "night": "=mix(color('purple'), skin.text, skin.dark ? 0.53 : 0.32)",
+    "away": "=mix(color('red'), skin.text, skin.dark ? 0.43 : 0.33)",
+    "amber": "=mix(color('orange'), skin.text, skin.dark ? 0.39 : 0.43)",
+    "alert": "=s == 'triggered' || s == 'conflict' || s == 'offline' || s == 'too_large' || s == 'incompatible' || s == 'inconsistent'",
+    "tone": "=alert || s == 'armed_away' ? away : s == 'armed_night' ? night : s == 'disarmed' ? mix(skin.primary,skin.text,0.28) : amber",
+    "symbol": "=alert ? 'mdi:shield-alert-outline' : s == 'disarmed' ? 'mdi:shield-outline' : s == 'armed_night' ? 'mdi:moon-waning-crescent' : s == 'armed_away' ? 'mdi:shield-check-outline' : 'mdi:timer-sand'",
+    "muted": "=mix(skin.muted,skin.text,0.38)"
+  },
+  "tap": {
+    "action": "none"
+  },
+  "hold": {
+    "action": "none"
+  },
+  "padding": "=size.pad ?? size.inset",
+  "child": {
+    "type": "column",
+    "align": "stretch",
+    "children": [
+      {
+        "type": "column",
+        "align": "stretch",
+        "gap": 14,
+        "visible": "=!wide",
+        "children": [
+          {
+            "type": "row",
+            "gap": 13,
+            "align": "center",
+            "fill": true,
+            "children": [
+              {
+                "type": "box",
+                "width": 52,
+                "height": 52,
+                "radius": 26.0,
+                "align": "center",
+                "fill": "=alpha(tone,0.14)",
+                "child": {
+                  "type": "icon",
+                  "icon": "=symbol",
+                  "size": 31.72,
+                  "color": "=tone"
+                }
+              },
+              {
+                "type": "column",
+                "align": "start",
+                "gap": 2,
+                "flex": 1,
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "=title",
+                    "size": "=max(size.state,12)",
+                    "color": "=muted",
+                    "weight": "medium",
+                    "max_lines": 1
+                  },
+                  {
+                    "type": "text",
+                    "text": "=status",
+                    "size": "=s == 'triggered' ? 19 : max(size.title,21)",
+                    "color": "=alert ? away : skin.text",
+                    "weight": "semibold",
+                    "max_lines": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "fill": true,
+            "gap": 8,
+            "visible": "=p.arm || p.disarm",
+            "children": [
+              {
+                "type": "box",
+                "flex": 1,
+                "align": "center",
+                "radius": "=size.radius / 1.65",
+                "height": 48,
+                "fill": "=alpha(night,0.12)",
+                "opacity": "=p.busy ? 0.51 : 1",
+                "visible": "=p.arm",
+                "tap": {
+                  "action": "=p.busy ? 'none' : 'navigate'",
+                  "navigation_path": "ks://plugin/protect-alarm/request/Night"
+                },
+                "child": {
+                  "type": "row",
+                  "align": "center",
+                  "justify": "center",
+                  "gap": 7,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:moon-waning-crescent",
+                      "size": 21,
+                      "color": "=night"
+                    },
+                    {
+                      "type": "text",
+                      "text": "Night",
+                      "size": 15,
+                      "color": "=night",
+                      "weight": "semibold"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "box",
+                "flex": 1,
+                "align": "center",
+                "radius": "=size.radius / 1.65",
+                "height": 48,
+                "fill": "=alpha(away,0.12)",
+                "opacity": "=p.busy ? 0.51 : 1",
+                "visible": "=p.arm",
+                "tap": {
+                  "action": "=p.busy ? 'none' : 'navigate'",
+                  "navigation_path": "ks://plugin/protect-alarm/request/Away"
+                },
+                "child": {
+                  "type": "row",
+                  "align": "center",
+                  "justify": "center",
+                  "gap": 7,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:home-export-outline",
+                      "size": 21,
+                      "color": "=away"
+                    },
+                    {
+                      "type": "text",
+                      "text": "Away",
+                      "size": 15,
+                      "color": "=away",
+                      "weight": "semibold"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "box",
+                "flex": 1,
+                "align": "center",
+                "radius": "=size.radius / 1.65",
+                "height": 48,
+                "fill": "=alpha(amber,0.12)",
+                "opacity": "=p.busy ? 0.51 : 1",
+                "visible": "=p.disarm",
+                "tap": {
+                  "action": "=p.busy ? 'none' : 'navigate'",
+                  "navigation_path": "ks://plugin/protect-alarm/request/Disarm"
+                },
+                "child": {
+                  "type": "row",
+                  "align": "center",
+                  "justify": "center",
+                  "gap": 7,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "mdi:lock-open-outline",
+                      "size": 21,
+                      "color": "=amber"
+                    },
+                    {
+                      "type": "text",
+                      "text": "=names.disarm + ' ' + p.active",
+                      "size": 15,
+                      "color": "=amber",
+                      "weight": "semibold"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "align": "center",
+        "gap": 10,
+        "visible": "=wide",
+        "children": [
+          {
+            "type": "row",
+            "gap": 9,
+            "align": "center",
+            "fill": true,
+            "children": [
+              {
+                "type": "box",
+                "width": 40,
+                "height": 40,
+                "radius": 20.0,
+                "align": "center",
+                "fill": "=alpha(tone,0.14)",
+                "child": {
+                  "type": "icon",
+                  "icon": "=symbol",
+                  "size": 24.4,
+                  "color": "=tone"
+                }
+              },
+              {
+                "type": "column",
+                "align": "start",
+                "gap": 2,
+                "flex": 1,
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "=title",
+                    "size": "=max(size.state,12)",
+                    "color": "=muted",
+                    "weight": "medium",
+                    "max_lines": 1
+                  },
+                  {
+                    "type": "text",
+                    "text": "=status",
+                    "size": "=s == 'triggered' ? 15 : max(size.name+2,16)",
+                    "color": "=alert ? away : skin.text",
+                    "weight": "semibold",
+                    "max_lines": 1
+                  }
+                ]
+              }
+            ],
+            "flex": 1
+          },
+          {
+            "type": "box",
+            "width": "=p.arm ? 136 : 112",
+            "child": {
+              "type": "row",
+              "fill": true,
+              "gap": 8,
+              "visible": "=p.arm || p.disarm",
+              "children": [
+                {
+                  "type": "box",
+                  "flex": 1,
+                  "align": "center",
+                  "radius": "=size.radius / 1.65",
+                  "height": 57,
+                  "fill": "=alpha(night,0.12)",
+                  "opacity": "=p.busy ? 0.51 : 1",
+                  "visible": "=p.arm",
+                  "tap": {
+                    "action": "=p.busy ? 'none' : 'navigate'",
+                    "navigation_path": "ks://plugin/protect-alarm/request/Night"
+                  },
+                  "child": {
+                    "type": "column",
+                    "align": "center",
+                    "justify": "center",
+                    "gap": 2,
+                    "children": [
+                      {
+                        "type": "icon",
+                        "icon": "mdi:moon-waning-crescent",
+                        "size": 21,
+                        "color": "=night"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Night",
+                        "size": 13,
+                        "color": "=night",
+                        "weight": "semibold"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "box",
+                  "flex": 1,
+                  "align": "center",
+                  "radius": "=size.radius / 1.65",
+                  "height": 57,
+                  "fill": "=alpha(away,0.12)",
+                  "opacity": "=p.busy ? 0.51 : 1",
+                  "visible": "=p.arm",
+                  "tap": {
+                    "action": "=p.busy ? 'none' : 'navigate'",
+                    "navigation_path": "ks://plugin/protect-alarm/request/Away"
+                  },
+                  "child": {
+                    "type": "column",
+                    "align": "center",
+                    "justify": "center",
+                    "gap": 2,
+                    "children": [
+                      {
+                        "type": "icon",
+                        "icon": "mdi:home-export-outline",
+                        "size": 21,
+                        "color": "=away"
+                      },
+                      {
+                        "type": "text",
+                        "text": "Away",
+                        "size": 13,
+                        "color": "=away",
+                        "weight": "semibold"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "box",
+                  "flex": 1,
+                  "align": "center",
+                  "radius": "=size.radius / 1.65",
+                  "height": 57,
+                  "fill": "=alpha(amber,0.12)",
+                  "opacity": "=p.busy ? 0.51 : 1",
+                  "visible": "=p.disarm",
+                  "tap": {
+                    "action": "=p.busy ? 'none' : 'navigate'",
+                    "navigation_path": "ks://plugin/protect-alarm/request/Disarm"
+                  },
+                  "child": {
+                    "type": "column",
+                    "align": "center",
+                    "justify": "center",
+                    "gap": 2,
+                    "children": [
+                      {
+                        "type": "icon",
+                        "icon": "mdi:lock-open-outline",
+                        "size": 21,
+                        "color": "=amber"
+                      },
+                      {
+                        "type": "text",
+                        "text": "=names.disarm",
+                        "size": 13,
+                        "color": "=amber",
+                        "weight": "semibold"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "visible": "=p.arm || p.disarm"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "=p.note",
+        "size": 13,
+        "color": "=away",
+        "weight": "medium",
+        "max_lines": 2,
+        "visible": "=(s == 'triggered' || transition) && !p.busy && len(p.note) > 0"
+      }
+    ]
+  }
+}
