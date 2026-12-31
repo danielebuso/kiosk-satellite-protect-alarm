@@ -38,6 +38,6 @@ Il tablet riceve anche gli attributi delle righe nascoste. Limita l’accesso ag
 
 ## Compatibilità
 
-Abbina il plugin 0.4.0-beta.1 a Protect Alarm 0.2.0b1 su HA. Se il pannello è incompatibile, aggiorna entrambe le estensioni. Se cambia l’ID, selezionalo di nuovo. Se i dati superano la dimensione consentita, abbrevia nomi e zone o riduci le righe in HA.
+Abbina il plugin 1.0.0 a Protect Alarm 1.0.0 su HA. Se il pannello è incompatibile, aggiorna entrambe le estensioni. Se cambia l’ID, selezionalo di nuovo. Se i dati superano la dimensione consentita, abbrevia nomi e zone o riduci le righe in HA.
 
 Prima di aggiornare salva plancia e impostazioni. Il vecchio plugin autonomo ha lo stesso ID e viene sostituito. Le associazioni ai profili vanno configurate in HA. Per il ripristino disabilita i comandi e torna alla coppia e alle impostazioni salvate.

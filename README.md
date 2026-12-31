@@ -12,7 +12,7 @@
   &nbsp;·&nbsp; <a href="docs/development.md">Development</a>
 </p>
 
-**Beta** · Set up profiles, PIN and zones once in [Protect Alarm for Home Assistant](https://github.com/danielebuso/ha-protect-alarm). Choose the same panel in Kiosk.
+Set up profiles, PIN and zones once in [Protect Alarm for Home Assistant](https://github.com/danielebuso/ha-protect-alarm). Choose the same panel in Kiosk.
 
 <p align="center">
   <picture>
@@ -23,10 +23,12 @@
 
 ## Install on your tablet
 
-Use Kiosk Satellite 2026.12.27 or later on Android 7 or later. This beta pairs with **Protect Alarm 0.2.0b1** in Home Assistant. The plugin uses Kiosk’s existing Home Assistant connection, so you don’t need to sign in to the recorder on the tablet.
+Use Kiosk Satellite 2026.12.27 or later on Android 7 or later. Pair this plugin with **Protect Alarm 1.0.0** in Home Assistant. The plugin uses Kiosk’s existing Home Assistant connection, so you don’t need to sign in to the recorder on the tablet.
 
-1. Download `protect-alarm-<version>.zip` from [Releases](https://github.com/danielebuso/kiosk-satellite-protect-alarm/releases).
-2. In **Plugin Manager → Developer Tools → Install from ZIP**, choose the file, review the permissions and enable **Protect Alarm**.
+[![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=danielebuso/kiosk-satellite-protect-alarm)
+
+1. In **Plugin Manager → Add plugin**, paste `https://github.com/danielebuso/kiosk-satellite-protect-alarm` and choose **Preview**.
+2. Review the permissions, choose **Trust and install** and enable **Protect Alarm**.
 3. In the plugin settings, choose your language and select the shared Home Assistant panel. Leave **Enable real commands** off while testing.
 
 Only compatible panels appear in the list. If it’s empty, check that Kiosk is connected to the same Home Assistant instance, then refresh the list. You only need to choose the panel once for both cards.

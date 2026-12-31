@@ -38,6 +38,6 @@ The tablet receives hidden sensor attributes too. Restrict panel access. The PIN
 
 ## Compatibility
 
-Pair 0.4.0-beta.1 with Protect Alarm 0.2.0b1 in HA. Update both extensions if the panel is incompatible. Reselect the panel after an entity ID change. Shorten labels or reduce the number of rows in HA if an event is too large.
+Pair 1.0.0 with Protect Alarm 1.0.0 in HA. Update both extensions if the panel is incompatible. Reselect the panel after an entity ID change. Shorten labels or reduce the number of rows in HA if an event is too large.
 
 Back up the dashboard and settings before updating. This plugin replaces the older standalone plugin with the same ID. Configure its sensor assignments in HA. For rollback, disable commands on both sides and restore the previous pair and matching settings.

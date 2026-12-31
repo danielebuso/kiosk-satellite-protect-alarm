@@ -9,7 +9,7 @@ git -C "$SDK" checkout --detach 1e72929e13a0d6ba0d0d63f4109077f374ed6939
 export JSON_JAR="$(mktemp -d)/json.jar"
 curl -fsSL https://repo.maven.apache.org/maven2/org/json/json/20240303/json-20240303.jar -o "$JSON_JAR"
 echo "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed  $JSON_JAR" | shasum -a 256 -c -
-bash tests/build.sh 0.4.0-beta.1
+bash tests/build.sh 1.0.0
 ```
 
 The build uses only Android Build Tools 35.0.0, even when newer versions are installed. Run `sdkmanager 'platforms;android-35' 'build-tools;35.0.0'` if the required tools are missing.
@@ -39,8 +39,4 @@ These widget tests render the native dashboard in four skins, light and dark. Th
 
 **Build and release** runs on pull requests, pushes to main, manual runs and published releases. A branch build creates test artifacts only. A release tag supplies the plugin version. After a release is published, Actions builds and attaches `kiosk-satellite-plugin.json`, the ZIP and its SHA-256 file. A manual run on the existing tag retries that upload. Only the upload job has write permission.
 
-A prerelease like `0.4.0-beta.1` is for local ZIP testing. Wait for the upload to finish before sharing a release link. The [Kiosk repository installer](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/creating-plugins.md#repository-and-release) requires a stable release with all three files uploaded by GitHub Actions. Add the install button to the README before tagging the first stable release.
-
-```markdown
-[![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=danielebuso/kiosk-satellite-protect-alarm)
-```
+Wait for the upload to finish before sharing a release link. The [Kiosk repository installer](https://github.com/jxlarrea/kiosk-satellite-plugins/blob/main/docs/creating-plugins.md#repository-and-release) requires a stable release with all three files uploaded by GitHub Actions.

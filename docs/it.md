@@ -12,7 +12,7 @@
   &nbsp;·&nbsp; <a href="development.md">Sviluppo</a>
 </p>
 
-**Beta** · Configura profili, PIN e zone una volta in [Protect Alarm per Home Assistant](https://github.com/danielebuso/ha-protect-alarm/blob/main/docs/it.md). Seleziona lo stesso pannello su Kiosk.
+Configura profili, PIN e zone una volta in [Protect Alarm per Home Assistant](https://github.com/danielebuso/ha-protect-alarm/blob/main/docs/it.md). Seleziona lo stesso pannello su Kiosk.
 
 <p align="center">
   <picture>
@@ -23,10 +23,12 @@
 
 ## Installazione sul tablet
 
-Servono Kiosk Satellite 2026.12.27 o successivo e Android 7 o successivo. Questa beta si abbina a **Protect Alarm 0.2.0b1** su Home Assistant. Il plugin usa la connessione a Home Assistant già configurata in Kiosk, quindi sul tablet non servono le credenziali del registratore.
+Servono Kiosk Satellite 2026.12.27 o successivo e Android 7 o successivo. Abbina il plugin a **Protect Alarm 1.0.0** su Home Assistant. Il plugin usa la connessione a Home Assistant già configurata in Kiosk, quindi sul tablet non servono le credenziali del registratore.
 
-1. Scarica `protect-alarm-<versione>.zip` dalle [release](https://github.com/danielebuso/kiosk-satellite-protect-alarm/releases).
-2. In **Plugin Manager → Developer Tools → Install from ZIP** scegli il file, verifica i permessi e abilita **Protect Alarm**.
+[![Installa in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=danielebuso/kiosk-satellite-protect-alarm)
+
+1. In **Gestione plugin → Aggiungi plugin** incolla `https://github.com/danielebuso/kiosk-satellite-protect-alarm` e apri l’anteprima.
+2. Controlla i permessi, scegli **Fidati e installa** e abilita **Protect Alarm**.
 3. Nelle impostazioni del plugin scegli **Italiano** e seleziona il pannello unificato di Home Assistant. Durante la prova lascia disattivato **Abilita comandi reali**.
 
 L’elenco mostra solo i pannelli compatibili. Se è vuoto, verifica che Kiosk sia collegato alla stessa istanza di Home Assistant e aggiorna l’elenco. Basta scegliere il pannello una volta per entrambe le card.
