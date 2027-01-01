@@ -6,9 +6,6 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.style.ImageSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
@@ -92,10 +89,9 @@ final class Prompt implements OverlayFactory {
     }
 
     String closedSummary() {
-        if (disarming || blocked || review.warning() || review.total == 0)
+        if (disarming || blocked || review.blocked() || review.warning() || review.total == 0)
             return "";
-        return review.total == 1 ? tr("closedContact")
-                : tr("closedContacts").replace("{n}", Integer.toString(review.total));
+        return tr("allClear");
     }
 
     private void addReview(LinearLayout body, KsTheme t) {
@@ -108,21 +104,22 @@ final class Prompt implements OverlayFactory {
         if (symbol != null) {
             ImageView badge = new ImageView(body.getContext());
             badge.setImageDrawable(symbol);
-            badge.setBackground(tile(t, "primaryContainer", 23));
+            badge.setBackground(tile(t, "primaryContainer", 26));
             badge.setScaleType(ImageView.ScaleType.CENTER);
-            header.addView(badge, t.px(46), t.px(46));
+            header.addView(badge, t.px(52), t.px(52));
         }
         LinearLayout labels = new LinearLayout(body.getContext());
         labels.setOrientation(LinearLayout.VERTICAL);
         if (symbol != null)
-            labels.setPaddingRelative(t.px(12), 0, 0, 0);
+            labels.setPaddingRelative(t.px(14), 0, 0, 0);
         header.addView(labels, -1, -2);
         String title = tr(blocked ? "armingTitle" : "askArm").replace("{profile}", action);
         line(labels, t, title, 22, "onSurface").setPadding(0, 0, 0, 0);
         String summary = closedSummary();
         if (!summary.isEmpty()) {
-            TextView ok = line(labels, t, summary, 15, "success");
-            ok.setPadding(0, t.px(2), 0, 0);
+            TextView ok = line(labels, t, summary, 16, "success");
+            ok.setPadding(0, t.px(4), 0, 0);
+            ok.setGravity(Gravity.CENTER_VERTICAL);
             Drawable check = t.icon("mdi:check-circle-outline", "success");
             if (check == null) {
                 ok.setText("✓  " + summary);
@@ -156,24 +153,38 @@ final class Prompt implements OverlayFactory {
         }
         boolean warning = !disarming && (review.warning() || review.total == 0);
         String confirm = disarming ? tr("disarm") : warning ? tr("armAnyway") : tr("arm");
-        LinearLayout actions = new LinearLayout(body.getContext());
-        actions.setPadding(0, t.px(6), 0, 0);
-        body.addView(actions, -1, -2);
-        boolean stacked = warning || !panel.live;
-        actions.setOrientation(stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
         if (!panel.live)
             confirm = tr("simulate") + " · " + confirm;
-        TextView ok = button(actions, t, confirm, true);
+        TextView ok = actionButtons(body, t, confirm, warning || !panel.live);
         ok.setOnClickListener(v -> answer.reply(""));
+    }
+
+    private TextView actionButtons(LinearLayout body, KsTheme t, String label, boolean stacked) {
+        LinearLayout actions = new LinearLayout(body.getContext());
+        actions.setOrientation(stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+        actions.setBaselineAligned(false);
+        actions.setPadding(0, t.px(disarming ? 16 : 8), 0, 0);
+        body.addView(actions, -1, -2);
         TextView cancel = button(actions, t, tr("cancel"), false);
-        cancel.setOnClickListener(v -> answer.reply(null));
-        if (!stacked) {
-            actions.bringChildToFront(ok);
-            cancel.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1));
-            ok.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1.3f));
-            ok.setPadding(t.px(8), ok.getPaddingTop(), t.px(8), ok.getPaddingBottom());
-            cancel.setPadding(t.px(8), cancel.getPaddingTop(), t.px(8), cancel.getPaddingBottom());
+        cancel.setOnClickListener(v -> {
+            reset();
+            answer.reply(null);
+        });
+        TextView ok = button(actions, t, label, true);
+        if (stacked) {
+            actions.bringChildToFront(cancel);
+            ((LinearLayout.LayoutParams) cancel.getLayoutParams()).topMargin = t.px(6);
+        } else {
+            cancel.setLayoutParams(new LinearLayout.LayoutParams(0, -1, 1));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -1, 1);
+            params.setMarginStart(t.px(12));
+            ok.setLayoutParams(params);
+            GradientDrawable outline = tile(t, "surfaceContainerHigh", 100);
+            outline.setStroke(Math.max(1, t.px(1)), t.color("outline"));
+            cancel.setBackground(touchFeedback(t, outline));
+            cancel.setTextColor(t.color("onSurface"));
         }
+        return ok;
     }
 
     private void warnings(
@@ -198,6 +209,11 @@ final class Prompt implements OverlayFactory {
         return shape;
     }
 
+    private RippleDrawable touchFeedback(KsTheme t, Drawable background) {
+        int color = (t.color("onSurface") & 0x00ffffff) | 0x20000000;
+        return new RippleDrawable(ColorStateList.valueOf(color), background, null);
+    }
+
     private void addKeys(LinearLayout body, KsTheme t) {
         TextView dots = pinHeader(body, t);
         LinearLayout keys = new LinearLayout(body.getContext());
@@ -219,34 +235,16 @@ final class Prompt implements OverlayFactory {
     }
 
     private TextView pinHeader(LinearLayout body, KsTheme t) {
-        LinearLayout header = new LinearLayout(body.getContext());
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPaddingRelative(t.px(44), 0, 0, 0);
-        body.addView(header, -1, -2);
-        TextView dots = line(header, t, "", 20, "onSurface");
-        dots.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1));
+        TextView dots = line(body, t, "", 20, "onSurface");
         dots.setMinHeight(t.px(52));
         dots.setPadding(0, 0, 0, 0);
         dots.setGravity(Gravity.CENTER);
         dots.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        TextView close = button(header, t, "×", false);
-        close.setLayoutParams(new LinearLayout.LayoutParams(t.px(44), t.px(44)));
-        close.setPadding(0, 0, 0, 0);
-        close.setContentDescription(tr("cancel"));
-        t.styleText(close, 26, 500, "onSurfaceVariant");
-        close.setOnClickListener(v -> {
-            reset();
-            answer.reply(null);
-        });
-
         return dots;
     }
 
     private TextView disarmButton(LinearLayout body, KsTheme t) {
-        TextView ok = button(body, t, tr("disarm"), true);
-        ok.setContentDescription(tr("disarm"));
-        ok.setMinHeight(t.px(54));
-        ((LinearLayout.LayoutParams) ok.getLayoutParams()).topMargin = t.px(14);
+        TextView ok = actionButtons(body, t, tr("disarm"), false);
         StateListDrawable background = new StateListDrawable();
         background.addState(new int[]{-android.R.attr.state_enabled}, tile(t, "surfaceContainerHighest", 28));
         background.addState(new int[]{}, ok.getBackground());
@@ -272,9 +270,7 @@ final class Prompt implements OverlayFactory {
         b.setLayoutParams(params);
         if (Character.isDigit(key)) {
             t.styleText(b, 28, 500, "onSurface");
-            int ripple = (t.color("onSurface") & 0x00ffffff) | 0x20000000;
-            b.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple),
-                    tile(t, "surfaceContainerHighest", 18), null));
+            b.setBackground(touchFeedback(t, tile(t, "surfaceContainerHighest", 18)));
         } else {
             t.styleText(b, 22, 500, "onSurfaceVariant");
             b.setContentDescription(tr(key == 'C' ? "clear" : "backspace"));
@@ -299,20 +295,13 @@ final class Prompt implements OverlayFactory {
         dots.setLetterSpacing(n == 0 ? 0f : 0.14f);
         dots.setTextColor(t.color(n == 0 ? "onSurface" : "primary"));
         ok.setEnabled(n >= 4);
-        String role = ok.isEnabled() ? "onPrimary" : "onSurfaceVariant";
-        t.styleText(ok, 17, 600, role);
-        Drawable lock = t.icon("mdi:lock-open-outline", role);
-        if (lock != null) {
-            lock.setBounds(0, 0, t.px(20), t.px(20));
-            SpannableString label = new SpannableString("\uFFFC\u2002" + tr("disarm"));
-            label.setSpan(new ImageSpan(lock), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ok.setText(label);
-        }
+        ok.setTextColor(t.color(ok.isEnabled() ? "onPrimary" : "onSurfaceVariant"));
     }
 
     private TextView line(LinearLayout box, KsTheme t, String label, int size, String role) {
         TextView v = new TextView(box.getContext());
         t.styleText(v, size, size > 18 ? 600 : 500, role);
+        v.setIncludeFontPadding(false);
         v.setText(label);
         v.setPadding(0, 0, 0, t.px(9));
         box.addView(v, -1, -2);
@@ -322,6 +311,10 @@ final class Prompt implements OverlayFactory {
     private TextView button(LinearLayout box, KsTheme t, String label, boolean filled) {
         Button b = new Button(box.getContext());
         t.stylePill(b, filled);
+        b.setIncludeFontPadding(false);
+        b.setTextSize(16);
+        b.setMinHeight(t.px(52));
+        b.setPadding(t.px(8), t.px(8), t.px(8), t.px(8));
         b.setText(label);
         b.setFilterTouchesWhenObscured(true);
         box.addView(b, -1, -2);

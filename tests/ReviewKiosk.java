@@ -89,11 +89,17 @@ public final class ReviewKiosk {
         Prompt confirm = new Prompt(panel, "Night", review, false, code -> {});
         check(confirm.closedSummary().isEmpty(), "No green check without configured contacts");
         review.total = 3;
-        check("3 contatti chiusi".equals(confirm.closedSummary()), "Summary counts contacts only");
-        check("3 contacts closed".equals(new Prompt(other, "Away", review, false, code -> {}).closedSummary()),
+        check("Tutto a posto".equals(confirm.closedSummary()), "All clear for a clean review");
+        check("All clear".equals(new Prompt(other, "Away", review, false, code -> {}).closedSummary()),
                 "English summary");
         check(new Prompt(panel, "Night", review, true, code -> {}).closedSummary().isEmpty(),
                 "Blocked profiles never show a green check");
+        review.unknown.put("a", "Garage");
+        check(confirm.closedSummary().isEmpty(), "Unavailable sensors cannot produce an all clear");
+        review.unknown.clear();
+        review.invalid.put("b", "Entrance");
+        check(confirm.closedSummary().isEmpty(), "Missing sensors cannot produce an all clear");
+        review.invalid.clear();
         if (failed > 0)
             throw new AssertionError(failed + " failed checks");
     }

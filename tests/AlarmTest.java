@@ -152,7 +152,7 @@ public final class AlarmTest implements PluginHost {
         tap("Night");
         event(read, state("off"));
         Prompt.Answer stale = answer();
-        assert "1 contatto chiuso".equals(prompt.closedSummary());
+        assert "Tutto a posto".equals(prompt.closedSummary());
         event(monitor, state("tamper"));
         assert prompt.closedSummary().isEmpty();
         Panel.Review warning = (Panel.Review) field("review");
