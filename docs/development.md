@@ -18,9 +18,11 @@ The script regenerates both card templates, compiles the Android plugin, checks 
 
 ## Add a language
 
-Copy `languages/en.json` to a new file such as `languages/es.json`. Set `name` to the language’s own name and add it to the `language` options in `kiosk-satellite-plugin.json`. Translate `card` and `strings`, preserving placeholders and spacing. Run `python3 card.py`, then the build above. Commit the new file, manifest and generated templates. The generated Java dictionary is a build product.
+1. Copy `languages/en.json` to a new file, for example `languages/es.json`. Set `name` to the language’s own name.
+2. Translate `card` and `strings`, preserving placeholders and spacing. Add the same `name` to the `language` options in `kiosk-satellite-plugin.json`.
+3. Run the build above. It checks the keys, regenerates the cards and builds the Java dictionary.
 
-The plugin defaults to English. Plugin Manager labels belong to the static manifest and are separate from the dashboard language.
+Commit the new language file, the manifest and the updated templates in `assets/cards`. The build generates `Translations.java` locally. Keep Plugin Manager labels in English.
 
 ## Flutter tests
 
@@ -33,7 +35,7 @@ cp tests/panel_test.dart "$APP/test/panel_test.dart"
 (cd "$APP" && flutter test --no-pub test/panel_test.dart)
 ```
 
-These widget tests render the native dashboard in four skins, light and dark. They also save English and Italian examples when `ALARM_OUTPUT` is set. Verify overlay behavior separately on a test device.
+The widget tests render the dashboard in four skins, each in light and dark mode. Set `ALARM_OUTPUT` to save screenshots. Check the overlays separately on a test device.
 
 ## Releases
 

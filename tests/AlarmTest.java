@@ -11,7 +11,7 @@ public final class AlarmTest implements PluginHost {
     private static final String CODE = "0185";
     private final AlarmPlugin plugin = new AlarmPlugin();
     private final List<Map<String, Object>> sent = new ArrayList<>();
-    private String monitor, read, catalog, result;
+    private String monitor, read, catalog, result, setupMessage;
     private List<Map<String, Object>> choices;
     private Prompt prompt;
     private volatile Map<String, Object> ui;
@@ -62,6 +62,7 @@ public final class AlarmTest implements PluginHost {
     }
     public boolean setupResult(String run, String state, String message) {
         result = run + "-" + state;
+        setupMessage = message;
         return true;
     }
     public void showOverlay(String key, OverlaySpec spec, OverlayFactory factory) {
@@ -135,11 +136,17 @@ public final class AlarmTest implements PluginHost {
         assert choices == null && catalog != null;
         plugin.onEvent("settings.cancel", request);
         assert catalog == null && result == null;
+        // Settings stay in English even when the dashboard uses Italian.
+        plugin.onEvent("settings.choices", request);
+        event(catalog, Collections.emptyList());
+        assert result.equals("r1-error") && choices.isEmpty();
+        assert "Set up or update Protect Alarm in HA".equals(setupMessage);
         plugin.onEvent("settings.choices", request);
         event(catalog,
                 Arrays.asList(Arrays.asList(PANEL, "Lab"), Arrays.asList(PANEL, "Duplicate"),
                         Arrays.asList("sensor.test", "Unexpected")));
         assert result.equals("r1-success") && choices.size() == 1 && catalog == null;
+        assert "Panels found · 1".equals(setupMessage);
         assert choices.get(0).get("id").equals(PANEL) && choices.get(0).get("label").equals("Lab");
         event(monitor, state("off"));
         tap("Night");
@@ -207,6 +214,7 @@ public final class AlarmTest implements PluginHost {
         plugin.onEvent("settings.choices", request);
         plugin.onEvent("ks.ha.subscription." + catalog, Collections.singletonMap("type", "disconnected"));
         assert result.equals("r1-error") && prompt != null && choices.size() == 1;
+        assert "Check the HA connection".equals(setupMessage);
         answer().reply(CODE);
         event(read, state("night"));
         assert sent.size() == 2 && "disarm".equals(sent.get(1).get("service"));

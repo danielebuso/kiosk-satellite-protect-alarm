@@ -137,13 +137,14 @@ public final class AlarmPlugin implements KioskPlugin {
         String run = catalogRun;
         cancelCatalog();
         boolean success = false;
-        String message = panel.tr("checkTheHaConnection");
+        // Plugin Manager uses English independently of the dashboard language.
+        String message = Translations.text("en", "checkTheHaConnection");
         try {
             List<Map<String, Object>> choices = Panel.choices(result);
             host.setSettingChoices("linkedPanel", choices);
             success = !choices.isEmpty();
-            message = success ? panel.tr("panelsFound") + " · " + choices.size()
-                              : panel.tr("setUpOrUpdate");
+            message = success ? Translations.text("en", "panelsFound") + " · " + choices.size()
+                              : Translations.text("en", "setUpOrUpdate");
         } catch (IllegalArgumentException | IllegalStateException ignored) {
             // Leave the last successful list intact if the connection failed.
         }

@@ -30,7 +30,7 @@
     {
       "key": "language",
       "type": "select",
-      "title": "Language / Lingua",
+      "title": "Language",
       "options": [
         "English",
         "Italiano"
@@ -42,16 +42,16 @@
       "type": "string",
       "choices": "plugin",
       "title": "Protect Alarm · Home Assistant",
-      "emptyText": "Configure Protect Alarm in HA and refresh. Configura Protect Alarm in HA e aggiorna.",
+      "emptyText": "Set up Protect Alarm in Home Assistant and refresh the list.",
       "default": "",
-      "description": "Only compatible panels appear. Sono elencati solo i pannelli compatibili."
+      "description": "Only compatible panels appear."
     },
     {
       "key": "commands",
       "type": "boolean",
-      "title": "Enable real commands / Abilita comandi reali",
+      "title": "Enable real commands",
       "default": false,
-      "description": "Also requires control enabled in HA. Richiede anche l’abilitazione in HA."
+      "description": "You must also enable commands in Home Assistant."
     }
   ],
   "dashboard": {
@@ -71,7 +71,7 @@
           {
             "key": "label",
             "type": "text",
-            "name": "Name / Nome"
+            "name": "Name"
           },
           {
             "key": "layout",
@@ -81,11 +81,11 @@
             "options": [
               {
                 "value": "vertical",
-                "label": "Vertical / Verticale"
+                "label": "Vertical"
               },
               {
                 "value": "horizontal",
-                "label": "Horizontal / Orizzontale"
+                "label": "Horizontal"
               }
             ]
           }
@@ -106,7 +106,7 @@
           {
             "key": "label",
             "type": "text",
-            "name": "Name / Nome"
+            "name": "Name"
           }
         ]
       }
