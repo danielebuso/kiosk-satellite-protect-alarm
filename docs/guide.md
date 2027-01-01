@@ -9,7 +9,7 @@
 | Language | English by default. Choose Italiano in the plugin settings. |
 | HA panel | Select the shared panel. Refresh the list if it is missing. |
 | Enable real commands | Off by default. Preview lets you review actions without entering a PIN or sending commands. |
-| Name | Optional. The control card uses the HA panel name by default. Confirmations identify the linked panel. |
+| Name | Optional. The control card uses the HA panel name by default. The arming dialog shows the selected profile. |
 | Layout | Vertical or horizontal. Both follow your dashboard theme. |
 
 <picture>
@@ -38,6 +38,6 @@ The tablet receives hidden sensor attributes too. Restrict panel access. The PIN
 
 ## Compatibility
 
-Pair 1.0.0 with Protect Alarm 1.0.0 in HA. Update both extensions if the panel is incompatible. Reselect the panel after an entity ID change. Shorten labels or reduce the number of rows in HA if an event is too large.
+This plugin works with Protect Alarm 1.0.0 and 1.0.1 in Home Assistant. Update both extensions if the panel is incompatible. Reselect the panel after an entity ID change. Shorten labels or reduce the number of rows in HA if an event is too large.
 
 Back up the dashboard and settings before updating. This plugin replaces the older standalone plugin with the same ID. Configure its sensor assignments in HA. For rollback, disable commands on both sides and restore the previous pair and matching settings.

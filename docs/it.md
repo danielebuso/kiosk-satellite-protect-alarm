@@ -21,21 +21,30 @@ Configura profili, PIN e zone una volta in [Protect Alarm per Home Assistant](ht
   </picture>
 </p>
 
-## Installazione sul tablet
+## Installazione
 
-Servono Kiosk Satellite 2026.12.27 o successivo e Android 7 o successivo. Abbina il plugin a **Protect Alarm 1.0.0** su Home Assistant. Il plugin usa la connessione a Home Assistant già configurata in Kiosk, quindi sul tablet non servono le credenziali del registratore.
+Servono Kiosk Satellite 2026.12.27 o successivo e Android 7 o successivo. Configura prima **Protect Alarm** su Home Assistant. Il plugin è compatibile con le versioni 1.0.0 e 1.0.1 dell’integrazione. In **Impostazioni → Gestione plugin** abilita i plugin.
 
 [![Installa in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=danielebuso/kiosk-satellite-protect-alarm)
 
+### Installazione manuale
+
 1. In **Gestione plugin → Aggiungi plugin** incolla `https://github.com/danielebuso/kiosk-satellite-protect-alarm` e apri l’anteprima.
 2. Controlla i permessi, scegli **Fidati e installa** e abilita **Protect Alarm**.
-3. Nelle impostazioni del plugin scegli **Italiano** e seleziona il pannello unificato di Home Assistant. Durante la prova lascia disattivato **Abilita comandi reali**.
+
+### Configurazione
+
+Nelle impostazioni del plugin seleziona il pannello di Home Assistant. Entrambe le card e i popup sono in inglese per impostazione predefinita. Per passare all’italiano scegli **Italiano** in **Language / Lingua**. Durante la prova lascia disattivato **Abilita comandi reali**.
 
 L’elenco mostra solo i pannelli compatibili. Se è vuoto, verifica che Kiosk sia collegato alla stessa istanza di Home Assistant e aggiorna l’elenco. Basta scegliere il pannello una volta per entrambe le card.
 
+### Connessione e PIN
+
+Il plugin legge i dati del pannello e dei sensori tramite la connessione a Home Assistant già configurata in Kiosk. Quando abiliti i comandi, invia a Home Assistant le azioni confermate e il PIN di disinserimento tramite la stessa connessione. Usa HTTPS. Il plugin non salva il PIN nelle impostazioni e non si collega direttamente al registratore.
+
 ## Aggiungere i comandi
 
-Modifica la plancia e aggiungi **Protect Alarm**. Scegli **Verticale** per una colonna stretta oppure **Orizzontale** per tenere stato e pulsanti sulla stessa riga. Entrambi i layout seguono il tema di Kiosk. Nel campo **Nome** puoi scegliere un titolo più corto per questo tablet. La conferma mostra comunque il nome del pannello collegato.
+Modifica la plancia e aggiungi **Protect Alarm**. Scegli **Verticale** per una colonna stretta oppure **Orizzontale** per tenere stato e pulsanti sulla stessa riga. Entrambi i layout seguono il tema di Kiosk. Nel campo **Nome** puoi scegliere un titolo più corto per questo tablet. La conferma di inserimento mostra il profilo scelto, **Night** o **Away**.
 
 Prova a toccare **Night** con una finestra aperta. L’anteprima elenca i contatti aperti associati al profilo. Puoi provare la conferma senza inviare comandi né digitare il PIN.
 

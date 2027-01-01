@@ -21,21 +21,30 @@ Set up profiles, PIN and zones once in [Protect Alarm for Home Assistant](https:
   </picture>
 </p>
 
-## Install on your tablet
+## Installation
 
-Use Kiosk Satellite 2026.12.27 or later on Android 7 or later. Pair this plugin with **Protect Alarm 1.0.0** in Home Assistant. The plugin uses Kiosk’s existing Home Assistant connection, so you don’t need to sign in to the recorder on the tablet.
+Use Kiosk Satellite 2026.12.27 or later on Android 7 or later. Set up **Protect Alarm** in Home Assistant first. The plugin works with versions 1.0.0 and 1.0.1 of the integration. In **Settings → Plugin Manager**, turn on **Enable Plugins**.
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=danielebuso/kiosk-satellite-protect-alarm)
 
+### Manual installation
+
 1. In **Plugin Manager → Add plugin**, paste `https://github.com/danielebuso/kiosk-satellite-protect-alarm` and choose **Preview**.
 2. Review the permissions, choose **Trust and install** and enable **Protect Alarm**.
-3. In the plugin settings, choose your language and select the shared Home Assistant panel. Leave **Enable real commands** off while testing.
+
+### Setup
+
+Select your Home Assistant panel in the plugin settings. Both cards and their dialogs default to English. Choose **Italiano** under **Language** to switch them to Italian. Leave **Enable real commands** off while testing.
 
 Only compatible panels appear in the list. If it’s empty, check that Kiosk is connected to the same Home Assistant instance, then refresh the list. You only need to choose the panel once for both cards.
 
+### Connection and PIN
+
+The plugin reads panel and sensor data over Kiosk’s existing Home Assistant connection. When you enable commands, it sends confirmed actions and the disarm PIN to Home Assistant over that connection. Use HTTPS. The plugin does not store the PIN in its settings or connect directly to your recorder.
+
 ## Add the controls
 
-Edit your dashboard and add **Protect Alarm**. Choose **Vertical** for a narrow column or **Horizontal** to keep the alarm status and buttons on one line. Both layouts follow your Kiosk theme. Use **Name** to give the card a shorter title on this tablet. The confirmation still shows the linked panel’s name.
+Edit your dashboard and add **Protect Alarm**. Choose **Vertical** for a narrow column or **Horizontal** to keep the alarm status and buttons on one line. Both layouts follow your Kiosk theme. Use **Name** to give the card a shorter title on this tablet. The arming dialog shows the selected profile, **Night** or **Away**.
 
 Try tapping **Night** with a window open. The preview lists the open contacts assigned to that profile. You can step through the confirmation without sending a command or entering a PIN.
 

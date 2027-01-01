@@ -9,7 +9,7 @@
 | Lingua | L’inglese è predefinito. Scegli Italiano nelle impostazioni del plugin. |
 | Pannello HA | Seleziona il pannello unificato. Aggiorna l’elenco se manca. |
 | Abilita comandi reali | Disattivato all’inizio. In prova puoi aprire le conferme senza PIN e senza inviare comandi. |
-| Nome | Facoltativo. La card di controllo usa il nome del pannello HA. Il popup identifica il pannello collegato. |
+| Nome | Facoltativo. La card di controllo usa il nome del pannello HA. La conferma di inserimento mostra il profilo scelto. |
 | Layout | Verticale o orizzontale. Il tema segue la plancia. |
 
 <picture>
@@ -38,6 +38,6 @@ Il tablet riceve anche gli attributi delle righe nascoste. Limita l’accesso ag
 
 ## Compatibilità
 
-Abbina il plugin 1.0.0 a Protect Alarm 1.0.0 su HA. Se il pannello è incompatibile, aggiorna entrambe le estensioni. Se cambia l’ID, selezionalo di nuovo. Se i dati superano la dimensione consentita, abbrevia nomi e zone o riduci le righe in HA.
+Il plugin è compatibile con Protect Alarm 1.0.0 e 1.0.1 su Home Assistant. Se il pannello è incompatibile, aggiorna entrambe le estensioni. Se cambia l’ID, selezionalo di nuovo. Se i dati superano la dimensione consentita, abbrevia nomi e zone o riduci le righe in HA.
 
 Prima di aggiornare salva plancia e impostazioni. Il vecchio plugin autonomo ha lo stesso ID e viene sostituito. Le associazioni ai profili vanno configurate in HA. Per il ripristino disabilita i comandi e torna alla coppia e alle impostazioni salvate.
