@@ -85,6 +85,15 @@ public final class ReviewKiosk {
         check("".equals(firstRow(view.data(reading(door),now-300000)).get("event")), "Ignore future times");
         Panel other = new Panel(Collections.<String,Object>singletonMap("language", "unknown"));
         check("Last motion".equals(other.tr("lastMotion")), "Unknown language falls back to English");
+        Panel.Review review = new Panel.Review("Lab");
+        Prompt confirm = new Prompt(panel, "Night", review, false, code -> {});
+        check(confirm.closedSummary().isEmpty(), "No green check without configured contacts");
+        review.total = 3;
+        check("3 contatti chiusi".equals(confirm.closedSummary()), "Summary counts contacts only");
+        check("3 contacts closed".equals(new Prompt(other, "Away", review, false, code -> {}).closedSummary()),
+                "English summary");
+        check(new Prompt(panel, "Night", review, true, code -> {}).closedSummary().isEmpty(),
+                "Blocked profiles never show a green check");
         if (failed > 0)
             throw new AssertionError(failed + " failed checks");
     }

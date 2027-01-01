@@ -283,7 +283,7 @@ public final class AlarmPlugin implements KioskPlugin {
                             .inset(14)
                             .enter(OverlaySpec.SCALE)
                             .closeOnBack(true),
-                    new Prompt(panel, action, reading.active, review, blocked,
+                    new Prompt(panel, action, review, blocked,
                             code -> answer(token, review, blocked, code)));
         } catch (RuntimeException e) {
             finish(panel.tr("confirmationUnavailable"));

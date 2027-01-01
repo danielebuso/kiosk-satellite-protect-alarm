@@ -152,7 +152,9 @@ public final class AlarmTest implements PluginHost {
         tap("Night");
         event(read, state("off"));
         Prompt.Answer stale = answer();
+        assert "1 contatto chiuso".equals(prompt.closedSummary());
         event(monitor, state("tamper"));
+        assert prompt.closedSummary().isEmpty();
         Panel.Review warning = (Panel.Review) field("review");
         assert warning.tamper.size() == 1
                 && warning.tamper.values().iterator().next().contains("Piano terra");
@@ -160,8 +162,10 @@ public final class AlarmTest implements PluginHost {
         stale.reply("");
         assert read == null && prompt != null;
         event(monitor, state("noTamperData"));
+        assert prompt.closedSummary().isEmpty();
         assert ((Panel.Review) field("review")).unavailable.size() == 1;
         event(monitor, state("open"));
+        assert prompt.closedSummary().isEmpty();
         assert ((Panel.Review) field("review")).open.size() == 1;
         answer().reply(null);
         event(monitor, state("off"));
@@ -187,10 +191,19 @@ public final class AlarmTest implements PluginHost {
         assert read == null;
         tap("Disarm");
         event(read, state("night"));
-        java.lang.reflect.Method label = Prompt.class.getDeclaredMethod("pinLabel");
-        label.setAccessible(true);
-        ((StringBuilder) field("pin")).append("01");
-        assert "••".equals(label.invoke(prompt));
+        assert prompt.closedSummary().isEmpty();
+        assert "Inserisci il PIN".equals(prompt.pinLabel());
+        for (char key : "012345678".toCharArray())
+            prompt.pressKey(key);
+        assert "●●●●●●●●".equals(prompt.pinLabel());
+        prompt.pressKey('⌫');
+        assert "●●●●●●●".equals(prompt.pinLabel());
+        prompt.pressKey('C');
+        prompt.pressKey('⌫');
+        assert "Inserisci il PIN".equals(prompt.pinLabel());
+        prompt.pressKey('0');
+        prompt.pressKey('1');
+        assert "●●○○".equals(prompt.pinLabel());
         plugin.onEvent("settings.choices", request);
         plugin.onEvent("ks.ha.subscription." + catalog, Collections.singletonMap("type", "disconnected"));
         assert result.equals("r1-error") && prompt != null && choices.size() == 1;
@@ -208,6 +221,7 @@ public final class AlarmTest implements PluginHost {
         tap("Away");
         event(read, state("unknown"));
         assert (Boolean) field("blocked");
+        assert prompt.closedSummary().isEmpty();
         answer().reply("");
         assert read == null;
         event(monitor, state("off"));
